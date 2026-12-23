@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TogetherWe — Social Development Events Platform
+
+**Live site:** _Deployment in progress — the live URL will be added here once the client is deployed._
+
+TogetherWe is a community-driven platform where people in Dhaka can create, join and track
+social service events in their local area — winter clothes distribution in Mirpur, tree
+plantation drives in Mohammadpur, community cleanups, blood donation camps and more.
+Small actions, big changes.
+
+## Features
+
+- **Discover events:** Home page shows the 6 most recent upcoming events from the database
+  (MongoDB `.limit(6)`), and the Upcoming Events page lists every upcoming event with
+  title search, category filters (Cleanup, Plantation, Donation, Blood Donation, Charity,
+  Food Distribution, Others) and sorting. Past events never appear.
+- **Event details & joining:** Public details page with organizer, date/time, location,
+  joined count and capacity progress. Logged-in users can join (and leave) an event;
+  joining is stored in the database and duplicates/full events are refused.
+- **Create events:** Any logged-in user can create an event with title, description,
+  category, thumbnail image URL, location, future date/time, end time and expected
+  volunteers — with inline validation and a live preview. Past dates are rejected.
+- **Manage & joined events:** A private dashboard shows real stats; users can update or
+  delete only their own events (with a confirmation dialog) and see every event they
+  joined, sorted by date.
+- **Authentication:** Email/password registration and login with BetterAuth (password must
+  have an uppercase letter, a lowercase letter and at least 6 characters), plus Google
+  login when configured. Toast notifications for every success/error — no browser alerts.
+- **JWT-protected API:** BetterAuth issues JWTs that the Express server verifies through
+  the JWKS endpoint, so private API routes are protected end to end.
+- **Profile:** View and update your name and profile picture.
+- **Theme:** Light/dark theme toggle that restyles the whole system, responsive layout for
+  mobile, tablet and desktop, loading skeletons and empty states throughout.
+
+## Tech Stack
+
+- **Frontend:** Next.js (App Router) + TypeScript, Tailwind CSS + DaisyUI, React Icons
+- **Authentication:** BetterAuth with MongoDB adapter + JWT plugin (JWKS)
+- **Backend:** Express.js + TypeScript ([togetherwe-server](https://github.com/Irfan916/togetherwe-server))
+- **Database:** MongoDB (Mongoose on the server, BetterAuth collections in the same database)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+git clone https://github.com/Irfan916/togetherwe-client.git
+cd togetherwe-client
+npm install
+cp .env.example .env.local   # then fill in the values below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The Express server must also be
+running (see the server README), including `npm run seed` there for starter events.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `API_URL` | Express API base URL, e.g. `http://localhost:5000` (no trailing slash) |
+| `BETTER_AUTH_SECRET` | Long random secret, e.g. from `openssl rand -base64 32` |
+| `BETTER_AUTH_URL` | This app's public URL, e.g. `http://localhost:3000` (must match the server's `AUTH_ISSUER`) |
+| `MONGODB_URI` | MongoDB Atlas connection string (same database as the server) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Optional; enables "Continue with Google" |
 
-## Learn More
+Google OAuth redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google`.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deploy the client on Vercel and the server on Render (or similar):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Deploy the server first; note its URL and set its `CLIENT_URL`, `AUTH_ISSUER` and
+   `JWKS_URL` to the client's public URL (`JWKS_URL=<client>/api/auth/jwks`).
+2. Deploy this client with `API_URL` set to the server URL and `BETTER_AUTH_URL` set to
+   the client's own public URL.
+3. Run `npm run seed` on the server once so Upcoming Events starts with real events.
+4. Update the live site link at the top of this README.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — development server
+- `npm run build` — production build
+- `npm start` — run the production build
+- `npm run lint` — ESLint
