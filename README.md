@@ -1,6 +1,8 @@
 # TogetherWe — Social Development Events Platform
 
-**Live site:** _Deployment in progress — the live URL will be added here once the client is deployed._
+**Live site:** [https://togetherwe-client.vercel.app](https://togetherwe-client.vercel.app)
+
+**Server API:** [https://togetherwe-server-3.onrender.com](https://togetherwe-server-3.onrender.com) (free tier — first request after idle may take ~30–60s to wake)
 
 TogetherWe is a community-driven platform where people in Dhaka can create, join and track
 social service events in their local area — winter clothes distribution in Mirpur, tree
