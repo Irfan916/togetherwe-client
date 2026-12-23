@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
+import { Suspense } from "react";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 import Providers from "@/components/providers/Providers";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -35,7 +38,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-base-100 font-sans text-base-content antialiased">
-        <Providers>{children}</Providers>
+        <Providers>
+          <div className="flex min-h-screen flex-col">
+            <Suspense fallback={<div className="h-16 border-b border-base-300 bg-base-100" aria-hidden="true" />}>
+              <Navbar />
+            </Suspense>
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </Providers>
       </body>
     </html>
   );
