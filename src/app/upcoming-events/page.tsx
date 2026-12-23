@@ -69,7 +69,7 @@ async function EventResults({ searchParams }: { searchParams: SearchParams }) {
   );
 }
 
-export default async function UpcomingEventsPage({ searchParams }: { searchParams: SearchParams }) {
+async function FiltersAndResults({ searchParams }: { searchParams: SearchParams }) {
   const { type, search, sort } = await searchParams;
   const chipHref = (value?: string) => {
     const query = new URLSearchParams();
@@ -82,20 +82,6 @@ export default async function UpcomingEventsPage({ searchParams }: { searchParam
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <Image src={images.volunteers} alt="Volunteers standing together" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/10" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-          <span className="badge badge-secondary border-none font-semibold">Discover &amp; Join</span>
-          <h1 className="mt-4 text-white">
-            Upcoming <span className="text-secondary">Events</span>
-          </h1>
-          <p className="mt-3 max-w-xl text-white/90">
-            Be a part of something meaningful! Find and join community service events near you.
-          </p>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <form method="get" className="flex flex-col gap-3 rounded-box bg-base-200 p-4 lg:flex-row lg:items-center">
           <label className="input flex w-full items-center gap-2 bg-base-100 lg:max-w-xs">
@@ -135,6 +121,29 @@ export default async function UpcomingEventsPage({ searchParams }: { searchParam
       </section>
 
       <Newsletter />
+    </>
+  );
+}
+
+export default function UpcomingEventsPage({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <>
+      <section className="relative overflow-hidden">
+        <Image src={images.volunteers} alt="Volunteers standing together" fill priority sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/10" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+          <span className="badge badge-secondary border-none font-semibold">Discover &amp; Join</span>
+          <h1 className="mt-4 text-white">
+            Upcoming <span className="text-secondary">Events</span>
+          </h1>
+          <p className="mt-3 max-w-xl text-white/90">
+            Be a part of something meaningful! Find and join community service events near you.
+          </p>
+        </div>
+      </section>
+      <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-10 sm:px-6"><EventGridSkeleton count={6} /></div>}>
+        <FiltersAndResults searchParams={searchParams} />
+      </Suspense>
     </>
   );
 }
